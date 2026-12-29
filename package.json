@@ -1,0 +1,55 @@
+{
+  "name": "piece-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React component library built on react-aria and Tailwind CSS.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/styles/tailwind.css",
+    "./tokens.css": "./dist/styles/tokens/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/fix-declarations.mjs && vite build --config vite.config.ts && mkdir -p dist/styles/tokens && cp src/styles/theme.css src/styles/tailwind.css dist/styles/ && cp src/styles/tokens/*.css dist/styles/tokens/",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --config playground/vite.config.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.2",
+    "react-aria": "^3.50.0",
+    "react-stately": "^3.48.0",
+    "tailwind-merge": "^3.6.0",
+    "tailwind-variants": "^3.2.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.4"
+  }
+}

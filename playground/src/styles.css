@@ -1,0 +1,17 @@
+@import '../../src/styles/globals.css';
+
+@layer base {
+  html {
+    @apply scrollbar;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}

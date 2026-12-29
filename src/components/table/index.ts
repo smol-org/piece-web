@@ -1,0 +1,5 @@
+export { Table } from './table'
+export { TableColumn } from './table-column'
+export { TableHeader, TableBody, Row as TableRow, Cell as TableCell } from 'react-stately'
+export type { TableProps, TableColumnProps } from './table.types'
+export type { SortDescriptor, Selection, SelectionMode } from 'react-stately'

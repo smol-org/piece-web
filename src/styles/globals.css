@@ -1,0 +1,5 @@
+/* Builds dist/styles.css, the prebuilt stylesheet for apps that don't run
+   Tailwind: preflight plus every class the components use. It leaves the
+   page's own body styling alone. */
+@import 'tailwindcss';
+@import './tailwind.css';

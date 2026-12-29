@@ -1,0 +1,140 @@
+/* Tokens, motion and the dark variant, shared by tailwind.css and globals.css. */
+@import './tokens/index.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Curves and timings every component shares. */
+@theme {
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-cubic: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-quint: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
+  --animate-blink: blink 800ms linear infinite;
+  --animate-breathe: breathe 2s ease-in-out infinite;
+  --animate-reveal: reveal 280ms var(--ease-out-cubic) backwards;
+  --animate-press-a: press-a 500ms;
+  --animate-press-b: press-b 500ms;
+  --animate-flash-a: flash-a 400ms var(--ease-out-expo);
+  --animate-flash-b: flash-b 400ms var(--ease-out-expo);
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* A spinner's parts light up in turn. */
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* Spinners with reduced motion. */
+@keyframes breathe {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Press pop: 100ms up, 400ms back. Two copies so every press restarts it, see use-press-pop.ts. */
+@keyframes press-a {
+  0% {
+    animation-timing-function: var(--ease-out-quad);
+  }
+  20% {
+    scale: var(--press-scale, 1.015);
+    animation-timing-function: var(--ease-out-quint);
+  }
+}
+
+@keyframes press-b {
+  0% {
+    animation-timing-function: var(--ease-out-quad);
+  }
+  20% {
+    scale: var(--press-scale, 1.015);
+    animation-timing-function: var(--ease-out-quint);
+  }
+}
+
+@keyframes flash-a {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes flash-b {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: var(--reveal-x) var(--reveal-y);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* Browsers paint autofilled fields blue with !important. Clipping that color to the text and
+   drawing the text over it leaves the field looking like any other. */
+@utility autofill-plain {
+  &:autofill {
+    background-clip: text;
+    -webkit-text-fill-color: var(--color-foreground);
+    caret-color: var(--color-foreground);
+  }
+}
+
+/* Thin scrollbar for anything that scrolls. Library parts use it, apps can put it on their own page. */
+@utility scrollbar {
+  --scrollbar-thumb: color-mix(in srgb, var(--color-foreground) 20%, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+
+  &:hover {
+    --scrollbar-thumb: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  }
+
+  /* Engines without scrollbar-color (older Safari) only style the WebKit pseudo-elements. */
+  @supports not (scrollbar-color: auto) {
+    &::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 9999px;
+      background: var(--scrollbar-thumb) padding-box;
+    }
+  }
+}

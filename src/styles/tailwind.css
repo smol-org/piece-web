@@ -1,0 +1,6 @@
+/* For apps that run Tailwind themselves: import after 'tailwindcss' and the
+   app's own Tailwind generates the component classes, once, next to its own.
+   The components sit outside the app's root, so point Tailwind at them. */
+@import './theme.css';
+@source '../';
+@source not '../styles.css';
